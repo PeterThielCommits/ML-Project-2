@@ -147,9 +147,6 @@ def study_windows(daily: pd.DataFrame, through: pd.Timestamp | None = None) -> W
         raise ValueError("observed-through date precedes the last sales row")
     first = first_observed + pd.Timedelta(days=(-first_observed.weekday()) % 7)
     end = through + pd.Timedelta(days=1 - (through.weekday() + 1) % 7)
-    # For dates before Sunday, the last complete week ended on the previous Sunday.
-    if through.weekday() != 6:
-        end = through - pd.Timedelta(days=through.weekday())
     holdout = end - pd.Timedelta(weeks=16)
     selection = holdout - pd.Timedelta(weeks=12)
     calibration = selection - pd.Timedelta(weeks=12)
