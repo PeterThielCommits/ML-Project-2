@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
+
 import pandas as pd
 
 from .data import Sales
@@ -10,18 +12,18 @@ from .study import accuracy
 
 def check(snapshot: dict, sales: Sales, through: pd.Timestamp | None = None) -> dict:
     issue = pd.Timestamp(snapshot["issue"])
-    end = issue + pd.Timedelta(days=7)
+    end = issue + timedelta(days=7)
     newest = sales.daily["date"].max()
     if through is None:
         through = newest
     if through < newest:
         raise ValueError("observed-through date precedes the last sales row")
     result = {"issue": snapshot["issue"], "observed_through": through.date().isoformat()}
-    if through < end - pd.Timedelta(days=1):
+    if through < end - timedelta(days=1):
         return {
             **result,
             "status": "awaiting_actuals",
-            "expected_through": (end - pd.Timedelta(days=1)).date().isoformat(),
+            "expected_through": (end - timedelta(days=1)).date().isoformat(),
         }
 
     inventory = pd.DataFrame(snapshot["inventory"]["plan"]).set_index("sku")

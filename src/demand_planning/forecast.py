@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
@@ -42,13 +44,13 @@ def _long(wide: pd.DataFrame, history: dict[str, pd.DataFrame], entity: str) -> 
 
 def make_examples(panel: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return both grains, including the next issue with unavailable targets."""
-    next_issue = panel.index[-1] + pd.Timedelta(days=1)
+    next_issue = panel.index[-1] + timedelta(days=1)
     weekly = panel.resample("W-MON", label="left", closed="left").sum()
     weekly = weekly.reindex(weekly.index.append(pd.DatetimeIndex([next_issue])))
     stock = _long(weekly, _history(weekly), "sku")
     stock["target"] = stock["issue"]
     stock = stock.assign(**_calendar(stock["target"]))
-    stock["holidays"] = sum(_holiday(stock["issue"] + pd.Timedelta(days=day)) for day in range(7))
+    stock["holidays"] = sum(_holiday(stock["issue"] + timedelta(days=day)) for day in range(7))
     stock["stratum"] = "all"
 
     warehouse = pd.DataFrame(

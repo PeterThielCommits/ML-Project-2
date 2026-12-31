@@ -20,7 +20,7 @@ dependencies = [
 demand-plan = "demand_planning.cli:main"
 
 [dependency-groups]
-dev = ["httpx>=0.28,<1", "pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.14,<1"]
+dev = ["httpx2>=2,<3", "pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.14,<1"]
 
 [tool.ruff]
 line-length = 100

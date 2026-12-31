@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import asdict
+from datetime import timedelta
 
 import numpy as np
 import pandas as pd
@@ -180,7 +181,7 @@ def run_study(
         "engine": {"scikit_learn": sklearn.__version__, "pandas": pd.__version__},
         "data_sha256": sales.sha256,
         "issue": issue.date().isoformat(),
-        "history_through": (issue - pd.Timedelta(days=1)).date().isoformat(),
+        "history_through": (issue - timedelta(days=1)).date().isoformat(),
         "assortment_size": len(panel.columns),
         "windows": {
             name: getattr(windows, name).describe()

@@ -6,6 +6,7 @@ import hashlib
 import io
 import shutil
 from dataclasses import dataclass
+from datetime import timedelta
 from pathlib import Path
 from urllib.request import urlopen
 from zipfile import ZipFile
@@ -30,7 +31,7 @@ class Window:
     def describe(self) -> dict[str, str]:
         return {
             "first_monday": self.first.date().isoformat(),
-            "last_sunday": (self.end - pd.Timedelta(days=1)).date().isoformat(),
+            "last_sunday": (self.end - timedelta(days=1)).date().isoformat(),
         }
 
 
@@ -145,12 +146,12 @@ def study_windows(daily: pd.DataFrame, through: pd.Timestamp | None = None) -> W
         through = last_observed
     if through < last_observed:
         raise ValueError("observed-through date precedes the last sales row")
-    first = first_observed + pd.Timedelta(days=(-first_observed.weekday()) % 7)
-    end = through + pd.Timedelta(days=1 - (through.weekday() + 1) % 7)
-    holdout = end - pd.Timedelta(weeks=16)
-    selection = holdout - pd.Timedelta(weeks=12)
-    calibration = selection - pd.Timedelta(weeks=12)
-    if calibration - first < pd.Timedelta(weeks=32):
+    first = first_observed + timedelta(days=(-first_observed.weekday()) % 7)
+    end = through + timedelta(days=1 - (through.weekday() + 1) % 7)
+    holdout = end - timedelta(weeks=16)
+    selection = holdout - timedelta(weeks=12)
+    calibration = selection - timedelta(weeks=12)
+    if calibration - first < timedelta(weeks=32):
         raise ValueError("at least 72 complete Monday–Sunday weeks are required")
     return Windows(
         Window(first, calibration),
@@ -161,7 +162,7 @@ def study_windows(daily: pd.DataFrame, through: pd.Timestamp | None = None) -> W
 
 
 def make_panel(daily: pd.DataFrame, windows: Windows, size: int = 80) -> pd.DataFrame:
-    assortment_end = windows.fit.first + pd.Timedelta(weeks=26)
+    assortment_end = windows.fit.first + timedelta(weeks=26)
     eligible = daily.loc[(daily["date"] >= windows.fit.first) & (daily["date"] < assortment_end)]
     ranking = eligible.groupby("sku", as_index=False)["units"].sum()
     ranking = ranking.loc[ranking["units"] > 0].sort_values(
