@@ -1,0 +1,607 @@
+{
+  "run_id": "c8318ee46f0beb4cd4def17aa71c19f3be3e2417428e3d7690cc66d20e0405ad",
+  "assortment_size": 80,
+  "data_sha256": "541a55164039d90cb5350ececff4c91a2d4e48b47b4e95f03fa27d8619d74a54",
+  "economics": {
+    "flex_per_unit": 2.25,
+    "holding_per_unit_week": 0.45,
+    "regular_shift": 120.0,
+    "shortage_per_unit": 4.0,
+    "units_per_shift": 160
+  },
+  "engine": {
+    "pandas": "2.3.3",
+    "scikit_learn": "1.10.0"
+  },
+  "history_through": "2011-12-04",
+  "inventory": {
+    "accuracy": {
+      "ml": {
+        "bias": -0.26504588042238986,
+        "interval_coverage": 0.79765625,
+        "interval_width": 324.7654682894836,
+        "mae": 124.32593375810855,
+        "wape": 0.5415132121152835
+      },
+      "naive": {
+        "bias": -0.020736707783921737,
+        "interval_coverage": 0.79453125,
+        "interval_width": 335.09560449796874,
+        "mae": 164.615625,
+        "wape": 0.7169987239472565
+      }
+    },
+    "holdout": {
+      "ml": {
+        "actual_units": 293875.0,
+        "cost": 306229.9,
+        "regular_cost": 108117.90000000002,
+        "resource": 259484.0,
+        "service": 0.8314657592513823,
+        "short_cost": 198112.0,
+        "short_units": 49528.0
+      },
+      "naive": {
+        "actual_units": 293875.0,
+        "cost": 327014.85,
+        "regular_cost": 161222.85,
+        "resource": 272952.0,
+        "service": 0.8589604423649511,
+        "short_cost": 165792.0,
+        "short_units": 41448.0
+      },
+      "raw_naive": {
+        "actual_units": 293875.0,
+        "cost": 425121.4,
+        "regular_cost": 84965.4,
+        "resource": 217855.0,
+        "service": 0.7106286686516377,
+        "short_cost": 340156.0,
+        "short_units": 85039.0
+      }
+    },
+    "holdout_passed_selection_gates": false,
+    "ml_savings": 20784.949999999953,
+    "ml_savings_pct": 6.355965180174525,
+    "ml_savings_pct_interval": [
+      2.42,
+      9.577
+    ],
+    "policies": {
+      "ml": {
+        "corrections": {
+          "all": 15.176041428567721
+        },
+        "model": "ml",
+        "quantile": 0.85
+      },
+      "naive": {
+        "corrections": {
+          "all": 12.156336242157138
+        },
+        "model": "naive",
+        "quantile": 0.85
+      },
+      "raw_naive": {
+        "corrections": {},
+        "model": "naive",
+        "quantile": null
+      }
+    },
+    "selected_model": "naive",
+    "selection": {
+      "ml": {
+        "actual_units": 197062.0,
+        "cost": 213600.6,
+        "regular_cost": 75648.6,
+        "resource": 176587.0,
+        "service": 0.8249890897281058,
+        "short_cost": 137952.0,
+        "short_units": 34488.0
+      },
+      "naive": {
+        "actual_units": 197062.0,
+        "cost": 249372.55,
+        "regular_cost": 131012.55,
+        "resource": 196012.0,
+        "service": 0.8498442114664421,
+        "short_cost": 118360.0,
+        "short_units": 29590.0
+      }
+    },
+    "sensitivity": [
+      {
+        "ml": 207173.90000000002,
+        "naive": 244118.85,
+        "raw_naive": 255043.4,
+        "shortage_multiplier": 0.5
+      },
+      {
+        "ml": 256701.90000000002,
+        "naive": 285566.85,
+        "raw_naive": 340082.4,
+        "shortage_multiplier": 0.75
+      },
+      {
+        "ml": 306229.9,
+        "naive": 327014.85,
+        "raw_naive": 425121.4,
+        "shortage_multiplier": 1
+      },
+      {
+        "ml": 355757.9,
+        "naive": 368462.85,
+        "raw_naive": 510160.4,
+        "shortage_multiplier": 1.25
+      },
+      {
+        "ml": 405285.9,
+        "naive": 409910.85,
+        "raw_naive": 595199.4,
+        "shortage_multiplier": 1.5
+      },
+      {
+        "ml": 504341.9,
+        "naive": 492806.85,
+        "raw_naive": 765277.4,
+        "shortage_multiplier": 2
+      }
+    ],
+    "slices": {
+      "Higher-volume SKUs": {
+        "ml": {
+          "actual_units": 210142.0,
+          "cost": 223957.15000000002,
+          "regular_cost": 65865.15000000001,
+          "resource": 179859.0,
+          "service": 0.8119224143674277,
+          "short_cost": 158092.0,
+          "short_units": 39523.0
+        },
+        "naive": {
+          "actual_units": 210142.0,
+          "cost": 237601.55000000002,
+          "regular_cost": 108593.55000000002,
+          "resource": 190859.0,
+          "service": 0.8465228274214579,
+          "short_cost": 129008.0,
+          "short_units": 32252.0
+        }
+      },
+      "Lower-volume SKUs": {
+        "ml": {
+          "actual_units": 83733.0,
+          "cost": 82272.75,
+          "regular_cost": 42252.75,
+          "resource": 79625.0,
+          "service": 0.8805130593672745,
+          "short_cost": 40020.0,
+          "short_units": 10005.0
+        },
+        "naive": {
+          "actual_units": 83733.0,
+          "cost": 89413.3,
+          "regular_cost": 52629.3,
+          "resource": 82093.0,
+          "service": 0.8901747220331291,
+          "short_cost": 36784.0,
+          "short_units": 9196.0
+        }
+      }
+    },
+    "weekly_cost": [
+      {
+        "ml": 16770.0,
+        "naive": 19455.7,
+        "raw_naive": 25026.350000000002,
+        "week": "2011-08-15"
+      },
+      {
+        "ml": 23918.7,
+        "naive": 23916.8,
+        "raw_naive": 33949.95,
+        "week": "2011-08-22"
+      },
+      {
+        "ml": 14786.1,
+        "naive": 19205.75,
+        "raw_naive": 19642.4,
+        "week": "2011-08-29"
+      },
+      {
+        "ml": 18341.95,
+        "naive": 16392.3,
+        "raw_naive": 24560.45,
+        "week": "2011-09-05"
+      },
+      {
+        "ml": 17957.05,
+        "naive": 16468.9,
+        "raw_naive": 30438.9,
+        "week": "2011-09-12"
+      },
+      {
+        "ml": 10177.9,
+        "naive": 14590.95,
+        "raw_naive": 20463.7,
+        "week": "2011-09-19"
+      },
+      {
+        "ml": 12319.05,
+        "naive": 13063.85,
+        "raw_naive": 15917.3,
+        "week": "2011-09-26"
+      },
+      {
+        "ml": 28993.4,
+        "naive": 29687.100000000002,
+        "raw_naive": 41250.55,
+        "week": "2011-10-03"
+      },
+      {
+        "ml": 11133.65,
+        "naive": 14409.25,
+        "raw_naive": 13868.7,
+        "week": "2011-10-10"
+      },
+      {
+        "ml": 9180.6,
+        "naive": 11848.800000000001,
+        "raw_naive": 12676.050000000001,
+        "week": "2011-10-17"
+      },
+      {
+        "ml": 44549.9,
+        "naive": 45367.25,
+        "raw_naive": 56994.75,
+        "week": "2011-10-24"
+      },
+      {
+        "ml": 26712.15,
+        "naive": 29182.95,
+        "raw_naive": 36463.15,
+        "week": "2011-10-31"
+      },
+      {
+        "ml": 24282.2,
+        "naive": 29290.8,
+        "raw_naive": 40479.25,
+        "week": "2011-11-07"
+      },
+      {
+        "ml": 15421.65,
+        "naive": 15240.300000000001,
+        "raw_naive": 16539.05,
+        "week": "2011-11-14"
+      },
+      {
+        "ml": 13077.95,
+        "naive": 14277.9,
+        "raw_naive": 15960.3,
+        "week": "2011-11-21"
+      },
+      {
+        "ml": 18607.65,
+        "naive": 14616.25,
+        "raw_naive": 20890.55,
+        "week": "2011-11-28"
+      }
+    ]
+  },
+  "issue": "2011-12-05",
+  "promotion": {
+    "max_service_drop": 0.01,
+    "min_cost_improvement": 0.02
+  },
+  "recent_weekly_units": {
+    "2011-09-12": 19909,
+    "2011-09-19": 17598,
+    "2011-09-26": 15887,
+    "2011-10-03": 23003,
+    "2011-10-10": 12600,
+    "2011-10-17": 11072,
+    "2011-10-24": 24502,
+    "2011-10-31": 20134,
+    "2011-11-07": 22317,
+    "2011-11-14": 21382,
+    "2011-11-21": 18492,
+    "2011-11-28": 21658
+  },
+  "revision": "c6440f7cade54b734c6366af17ffeef3db3120f7",
+  "schema_version": 1,
+  "source": "UCI Online Retail II · United Kingdom",
+  "staffing": {
+    "accuracy": {
+      "ml": {
+        "bias": -0.03426109664934536,
+        "interval_coverage": 0.8214285714285714,
+        "interval_width": 3951.1828298662303,
+        "mae": 1018.6211842513118,
+        "wape": 0.38821122122040636
+      },
+      "naive": {
+        "bias": -0.020736707783921737,
+        "interval_coverage": 0.8125,
+        "interval_width": 3703.257045133731,
+        "mae": 1141.375,
+        "wape": 0.43499447043811146
+      }
+    },
+    "holdout": {
+      "ml": {
+        "actual_units": 293875.0,
+        "cost": 354786.0,
+        "regular_cost": 209760.0,
+        "resource": 1748.0,
+        "service": 0.780668651637601,
+        "short_cost": 145026.0,
+        "short_units": 64456.0
+      },
+      "naive": {
+        "actual_units": 293875.0,
+        "cost": 356019.75,
+        "regular_cost": 262800.0,
+        "resource": 2190.0,
+        "service": 0.8590182900893237,
+        "short_cost": 93219.75,
+        "short_units": 41431.0
+      },
+      "raw_naive": {
+        "actual_units": 293875.0,
+        "cost": 363914.25,
+        "regular_cost": 222000.0,
+        "resource": 1850.0,
+        "service": 0.7853747341556785,
+        "short_cost": 141914.25,
+        "short_units": 63073.0
+      }
+    },
+    "holdout_passed_selection_gates": false,
+    "ml_savings": 1233.75,
+    "ml_savings_pct": 0.3465397635945759,
+    "ml_savings_pct_interval": [
+      -4.852,
+      5.618
+    ],
+    "policies": {
+      "ml": {
+        "corrections": {
+          "weekday": -2.7174282389705153,
+          "weekend": -0.0016475326853298599
+        },
+        "model": "ml",
+        "quantile": 0.5
+      },
+      "naive": {
+        "corrections": {
+          "weekday": 12.070577464278244,
+          "weekend": 0.0
+        },
+        "model": "naive",
+        "quantile": 0.65
+      },
+      "raw_naive": {
+        "corrections": {},
+        "model": "naive",
+        "quantile": null
+      }
+    },
+    "selected_model": "naive",
+    "selection": {
+      "ml": {
+        "actual_units": 197062.0,
+        "cost": 258336.75,
+        "regular_cost": 154560.0,
+        "resource": 1288.0,
+        "service": 0.7659467578731567,
+        "short_cost": 103776.75,
+        "short_units": 46123.0
+      },
+      "naive": {
+        "actual_units": 197062.0,
+        "cost": 276026.25,
+        "regular_cost": 184440.0,
+        "resource": 1537.0,
+        "service": 0.7934406430463509,
+        "short_cost": 91586.25,
+        "short_units": 40705.0
+      }
+    },
+    "sensitivity": [
+      {
+        "ml": 282273.0,
+        "naive": 309409.875,
+        "raw_naive": 292957.125,
+        "shortage_multiplier": 0.5
+      },
+      {
+        "ml": 318529.5,
+        "naive": 332714.8125,
+        "raw_naive": 328435.6875,
+        "shortage_multiplier": 0.75
+      },
+      {
+        "ml": 354786.0,
+        "naive": 356019.75,
+        "raw_naive": 363914.25,
+        "shortage_multiplier": 1
+      },
+      {
+        "ml": 391042.5,
+        "naive": 379324.6875,
+        "raw_naive": 399392.8125,
+        "shortage_multiplier": 1.25
+      },
+      {
+        "ml": 427299.0,
+        "naive": 402629.625,
+        "raw_naive": 434871.375,
+        "shortage_multiplier": 1.5
+      },
+      {
+        "ml": 499812.0,
+        "naive": 449239.5,
+        "raw_naive": 505828.5,
+        "shortage_multiplier": 2
+      }
+    ],
+    "slices": {
+      "Weekdays": {
+        "ml": {
+          "actual_units": 269668.0,
+          "cost": 319239.0,
+          "regular_cost": 191880.0,
+          "resource": 1599.0,
+          "service": 0.7900974531646321,
+          "short_cost": 127359.0,
+          "short_units": 56604.0
+        },
+        "naive": {
+          "actual_units": 269668.0,
+          "cost": 322878.75,
+          "regular_cost": 243960.0,
+          "resource": 2033.0,
+          "service": 0.8699326579349422,
+          "short_cost": 78918.75,
+          "short_units": 35075.0
+        }
+      },
+      "Weekend": {
+        "ml": {
+          "actual_units": 24207.0,
+          "cost": 35547.0,
+          "regular_cost": 17880.0,
+          "resource": 149.0,
+          "service": 0.6756310158218697,
+          "short_cost": 17667.0,
+          "short_units": 7852.0
+        },
+        "naive": {
+          "actual_units": 24207.0,
+          "cost": 33141.0,
+          "regular_cost": 18840.0,
+          "resource": 157.0,
+          "service": 0.737431321518569,
+          "short_cost": 14301.0,
+          "short_units": 6356.0
+        }
+      }
+    },
+    "weekly_cost": [
+      {
+        "ml": 20047.5,
+        "naive": 16567.5,
+        "raw_naive": 17046.75,
+        "week": "2011-08-15"
+      },
+      {
+        "ml": 23501.25,
+        "naive": 26982.0,
+        "raw_naive": 28854.0,
+        "week": "2011-08-22"
+      },
+      {
+        "ml": 17394.0,
+        "naive": 20809.5,
+        "raw_naive": 21529.5,
+        "week": "2011-08-29"
+      },
+      {
+        "ml": 22820.25,
+        "naive": 26172.75,
+        "raw_naive": 26172.75,
+        "week": "2011-09-05"
+      },
+      {
+        "ml": 27044.25,
+        "naive": 24651.0,
+        "raw_naive": 24771.0,
+        "week": "2011-09-12"
+      },
+      {
+        "ml": 15798.0,
+        "naive": 18646.5,
+        "raw_naive": 18144.75,
+        "week": "2011-09-19"
+      },
+      {
+        "ml": 15110.25,
+        "naive": 16246.5,
+        "raw_naive": 16266.75,
+        "week": "2011-09-26"
+      },
+      {
+        "ml": 27527.25,
+        "naive": 24194.25,
+        "raw_naive": 27434.25,
+        "week": "2011-10-03"
+      },
+      {
+        "ml": 16560.0,
+        "naive": 20400.0,
+        "raw_naive": 17640.0,
+        "week": "2011-10-10"
+      },
+      {
+        "ml": 14029.5,
+        "naive": 12480.0,
+        "raw_naive": 10953.75,
+        "week": "2011-10-17"
+      },
+      {
+        "ml": 37704.75,
+        "naive": 34464.75,
+        "raw_naive": 37944.75,
+        "week": "2011-10-24"
+      },
+      {
+        "ml": 27198.0,
+        "naive": 25239.0,
+        "raw_naive": 24279.0,
+        "week": "2011-10-31"
+      },
+      {
+        "ml": 23245.5,
+        "naive": 22221.0,
+        "raw_naive": 23781.0,
+        "week": "2011-11-07"
+      },
+      {
+        "ml": 26559.75,
+        "naive": 25678.5,
+        "raw_naive": 26427.0,
+        "week": "2011-11-14"
+      },
+      {
+        "ml": 17870.25,
+        "naive": 20667.75,
+        "raw_naive": 20253.75,
+        "week": "2011-11-21"
+      },
+      {
+        "ml": 22375.5,
+        "naive": 20598.75,
+        "raw_naive": 22415.25,
+        "week": "2011-11-28"
+      }
+    ]
+  },
+  "windows": {
+    "calibration": {
+      "first_monday": "2011-02-28",
+      "last_sunday": "2011-05-22"
+    },
+    "fit": {
+      "first_monday": "2009-12-07",
+      "last_sunday": "2011-02-27"
+    },
+    "holdout": {
+      "first_monday": "2011-08-15",
+      "last_sunday": "2011-12-04"
+    },
+    "selection": {
+      "first_monday": "2011-05-23",
+      "last_sunday": "2011-08-14"
+    }
+  }
+}
