@@ -1,0 +1,47 @@
+name: Forecast CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify pipeline and container
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check formatting, tests and coverage in the pinned build
+        run: docker build --progress=plain --target verify -t demand-planning-verify .
+      - name: Build the runtime image
+        run: docker build --progress=plain -t demand-planning .
+      - name: Smoke test an unprivileged, offline batch and the serving process
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker network create --internal demand-ci
+          trap 'docker rm -f demand-ci >/dev/null 2>&1 || true; docker network rm demand-ci >/dev/null 2>&1 || true' EXIT
+          docker run -d --name demand-ci --network demand-ci demand-planning
+          docker exec demand-ci demand-plan demo-data --out sales.csv
+          docker exec demand-ci demand-plan run --sales sales.csv --source "Synthetic CI" --activate
+          docker exec demand-ci python -c '
+          import json
+          from urllib.request import urlopen
+          root = "http://127.0.0.1:3000"
+          with urlopen(root + "/readyz", timeout=5) as response:
+              ready = json.load(response)
+          with urlopen(root + "/api/v1/snapshot", timeout=5) as response:
+              snapshot = json.load(response)
+          assert ready["run_id"] == snapshot["run_id"]
+          assert len(snapshot["staffing"]["plan"]) == 7
+          assert len(snapshot["inventory"]["plan"]) == 24
+          with urlopen(root + "/assets/dashboard.js", timeout=5) as response:
+              assert response.status == 200
+          '
