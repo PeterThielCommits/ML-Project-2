@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ee">
+  <title>Demand Planning Lab</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script defer src="/assets/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to analysis</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span> Demand Planning Lab</a>
+      <nav aria-label="Page sections">
+        <a href="#backtest">Backtest</a>
+        <a href="#next-plan">Weekly plan</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <div class="intro">
+      <div>
+        <h1>Retail demand<br>and operations</h1>
+        <p id="source">Loading research snapshot…</p>
+      </div>
+      <aside class="snapshot-meta" aria-label="Snapshot details">
+        <div><span>Plan week</span><strong id="issue">—</strong></div>
+        <div><span>Holdout</span><strong id="holdout">—</strong></div>
+        <div><span>Snapshot</span><a id="snapshot-file" href="/api/v1/snapshot">JSON evidence</a></div>
+      </aside>
+    </div>
+    <p id="error" class="notice" role="status" hidden></p>
+    <noscript><p>Enable JavaScript or open the <a href="/api/v1/snapshot">JSON evidence</a>.</p></noscript>
+    <div id="research" hidden>
+      <div class="switch" role="group" aria-label="Planning decision">
+        <button type="button" id="inventory" aria-pressed="true">Inventory</button>
+        <button type="button" id="staffing" aria-pressed="false">Staffing</button>
+      </div>
+      <section id="backtest" aria-labelledby="backtest-title">
+        <div class="section-head">
+          <h2 id="backtest-title">Holdout outcomes</h2>
+          <span class="subtle">16 weeks · simulated GBP</span>
+        </div>
+        <div id="metrics" class="metrics"></div>
+        <p id="selection" class="selection"></p>
+        <div class="analysis-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Weekly operating cost</h3>
+              <ul class="legend" aria-label="Chart legend">
+                <li><span class="series naive"></span> Tuned naive</li>
+                <li><span class="series ml"></span> ML</li>
+              </ul>
+            </div>
+            <canvas id="weekly" role="img" aria-label="Weekly costs for naive and ML policies. Values are provided in the expandable table below."></canvas>
+            <details>
+              <summary>View weekly values</summary>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Weekly operating costs">
+                <table><thead><tr><th scope="col">Week of</th><th scope="col">Tuned naive</th><th scope="col">ML</th></tr></thead><tbody id="weeks"></tbody></table>
+              </div>
+            </details>
+          </article>
+          <article class="panel sensitivity">
+            <h3>Shortage cost sensitivity</h3>
+            <p class="subtle">Reprice the same decisions without retuning.</p>
+            <label for="price">Shortage price multiplier <output id="price-label" for="price">1.00×</output></label>
+            <input id="price" type="range" min="0" max="5" step="1" value="2">
+            <p class="scenario-result" id="scenario-result" aria-live="polite"></p>
+            <dl>
+              <div><dt>Tuned naive</dt><dd id="scenario-naive"></dd></div>
+              <div><dt>ML</dt><dd id="scenario-ml"></dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+      <section id="next-plan" aria-labelledby="plan-title">
+        <div class="section-head">
+          <h2 id="plan-title">Weekly plan</h2>
+          <span id="plan-model" class="subtle"></span>
+        </div>
+        <article class="panel plan">
+          <div class="plan-intro">
+            <div><h3 id="plan-type"></h3><p id="plan-note" class="subtle"></p></div>
+            <div id="search-wrapper">
+              <label for="search">Filter by SKU</label>
+              <input id="search" type="search" placeholder="e.g. 85123A">
+            </div>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="plan-type">
+            <table><thead id="plan-head"></thead><tbody id="plan-body"></tbody></table>
+          </div>
+          <button id="expand" class="plain-button" type="button" aria-expanded="false"></button>
+          <p id="empty" class="subtle" hidden>No SKUs match the filter.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer">
+    <p>Sales are a proxy for demand. Costs and service levels come from a replay.</p>
+    <a href="https://github.com/PeterThielCommits/ML-Project-2">Research repository</a>
+  </footer>
+</body>
+</html>
